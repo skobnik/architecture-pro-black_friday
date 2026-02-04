@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo -e "\n###Инит сервера конфигурации##\n";
-docker compose exec -T configSrv mongosh --port 27017 --quiet <<EOF
+docker compose exec configSrv mongosh --port 27017 --quiet <<'EOF'
 rs.initiate(
   {
     _id : "config_server",
@@ -14,7 +14,7 @@ rs.initiate(
 EOF
 
 echo -e "\n###Инит шард 1###\n";
-docker compose exec -T shard1 mongosh --port 27018 --quiet <<EOF
+docker compose exec shard1 mongosh --port 27018 --quiet <<'EOF'
 rs.initiate(
     {
       _id : "shard1",
@@ -28,7 +28,7 @@ rs.initiate(
 EOF
 
 echo -e "\n###Инит шард 2###\n";
-docker compose exec -T shard2 mongosh --port 27019 --quiet <<EOF
+docker compose exec shard2 mongosh --port 27019 --quiet <<'EOF'
 rs.initiate(
     {
       _id : "shard2",
@@ -43,7 +43,7 @@ EOF
 
 echo -e "\n\n###Инит роутера##\n";
 sleep 3;
-docker compose exec -T mongos_router mongosh --port 27020 --quiet <<EOF
+docker compose exec mongos_router mongosh --port 27020 --quiet <<'EOF'
 
 sh.addShard( "shard1/shard1:27018");
 sh.addShard( "shard2/shard2:27019");
